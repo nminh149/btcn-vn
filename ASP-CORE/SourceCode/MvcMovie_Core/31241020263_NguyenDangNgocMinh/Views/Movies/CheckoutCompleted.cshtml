@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="cinema-page">
+
+    <div class="container">
+
+        <div class="success-panel">
+
+            <div class="success-mark">
+                &#10003;
+            </div>
+
+            <div class="section-eyebrow">
+                ORDER COMPLETED
+            </div>
+
+            <h1>Thanks!</h1>
+
+            <h3>Đặt hàng thành công</h3>
+
+            <p>
+                Cảm ơn bạn đã lựa chọn Minh Cinema.
+                Đơn hàng của bạn đã được ghi nhận thành công.
+            </p>
+
+            <p class="text-muted">
+                Vui lòng kiểm tra email để xem thông tin xác nhận đơn hàng.
+            </p>
+
+            <a asp-controller="Movies"
+               asp-action="Index"
+               class="btn btn-primary px-4 py-3 mt-3">
+                Quay về trang chủ
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

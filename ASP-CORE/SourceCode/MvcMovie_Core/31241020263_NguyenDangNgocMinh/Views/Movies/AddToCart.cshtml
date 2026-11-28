@@ -1,0 +1,138 @@
+@model _31241020263_NguyenDangNgocMinh.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("vi-VN");
+}
+
+<div class="cinema-page">
+    <div class="container">
+
+        <div class="section-eyebrow">YOUR SHOPPING CART</div>
+        <h1 class="section-heading">Giỏ hàng của bạn</h1>
+        <div class="section-line"></div>
+
+        @if (Model.ChiTietHoaDons.Count == 0)
+        {
+            <div class="content-panel text-center py-5">
+                <h3>Giỏ hàng đang trống</h3>
+                <p class="text-muted">
+                    Hãy khám phá và lựa chọn những bộ phim yêu thích.
+                </p>
+
+                <a asp-action="Index" class="btn btn-primary">
+                    Khám phá phim
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+                    <div class="content-panel">
+
+                        <h5 class="mb-4">Danh sách sản phẩm</h5>
+
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Số lượng</th>
+                                        <th>Đơn giá</th>
+                                        <th>Thành tiền</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    @foreach (var item in Model.ChiTietHoaDons)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="cart-product">
+
+                                                    <img src="@(item.MovieObj.PicturePath ?? "/images/no-image.jpg")"
+                                                         alt="@item.MovieObj.Title" />
+
+                                                    <strong>
+                                                        @item.MovieObj.Title
+                                                    </strong>
+
+                                                </div>
+                                            </td>
+
+                                            <td>@item.SoLuong</td>
+
+                                            <td>
+                                                @item.MovieObj.Price.ToString("N0", culture) đ
+                                            </td>
+
+                                            <td>
+                                                @((item.SoLuong * item.MovieObj.Price).ToString("N0", culture)) đ
+                                            </td>
+
+                                            <td>
+                                                <a class="cart-remove"
+                                                   asp-action="RemoveFromCart"
+                                                   asp-route-maMovies="@item.MaMovie">
+                                                    Xóa
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-primary mt-3">
+                            Tiếp tục mua sắm
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="content-panel order-summary">
+
+                        <h5>Tóm tắt đơn hàng</h5>
+
+                        <div class="summary-row">
+                            <span>Số lượng phim</span>
+                            <strong>
+                                @Model.ChiTietHoaDons.Sum(x => x.SoLuong)
+                            </strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Tạm tính</span>
+                            <strong>
+                                @Model.TongTien.ToString("N0", culture) đ
+                            </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="summary-row">
+                            <strong>Tổng thanh toán</strong>
+                        </div>
+
+                        <div class="order-total">
+                            @Model.TongTien.ToString("N0", culture) đ
+                        </div>
+
+                        <a asp-action="Checkout"
+                           class="btn btn-primary w-100 py-3 mt-3">
+                            Tiến hành thanh toán
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>

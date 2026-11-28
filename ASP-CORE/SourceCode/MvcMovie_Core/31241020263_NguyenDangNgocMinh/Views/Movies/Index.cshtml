@@ -1,0 +1,123 @@
+@model IEnumerable<_31241020263_NguyenDangNgocMinh.Models.Movie>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="cinema-hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-eyebrow">
+                THE CINEMA COLLECTION
+            </div>
+
+            <h1>
+                KHÁM PHÁ THẾ GIỚI ĐIỆN ẢNH
+            </h1>
+
+            <p>
+                Những bộ phim đặc sắc.
+                Những câu chuyện đáng nhớ.
+                Tận hưởng thế giới điện ảnh theo cách của bạn.
+            </p>
+
+            <a href="#movie-list" class="btn btn-gold">
+                Khám phá ngay
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="movie-section" id="movie-list">
+
+    <div class="container">
+
+        <div class="section-eyebrow">
+            MOVIE COLLECTION
+        </div>
+
+        <div class="d-flex justify-content-between
+            align-items-center flex-wrap">
+
+            <h2 class="section-heading">
+                Phim nổi bật
+            </h2>
+
+            <span class="text-muted">
+                @Model.Count() bộ phim
+            </span>
+
+        </div>
+
+        <div class="section-line"></div>
+
+        <div class="row g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+
+                    <article class="movie-card">
+
+                        <div class="movie-poster">
+
+                            <img src="@(string.IsNullOrEmpty(item.PicturePath)
+                                      ? "/images/no-image.jpg"
+                                      : item.PicturePath)" alt="@item.Title" loading="lazy" />
+
+                            <span class="movie-rating">
+                                @item.Rated.ToString("0.0") / 5
+                            </span>
+
+                        </div>
+
+                        <div class="movie-content">
+
+                            <div class="movie-genre">
+                                @(item.GenreObj?.Name ?? "Điện ảnh")
+                            </div>
+
+                            <h3 class="movie-title">
+                                @item.Title
+                            </h3>
+
+                            <p class="movie-summary">
+                                @item.Summary
+                            </p>
+
+                            <div class="movie-date">
+                                Phát hành:
+                                @item.ReleaseDate.ToString("dd/MM/yyyy")
+                            </div>
+
+                            <div class="movie-price">
+                                @item.Price.ToString("N0",
+                                    System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) đ
+                            </div>
+
+                            <a class="movie-buy" asp-action="AddToCart" asp-route-id="@item.ID">
+                                Mua ngay
+                            </a>
+
+                            <div class="movie-actions">
+                                    <a asp-action="Details" asp-route-id="@item.ID">Xem chi tiết</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

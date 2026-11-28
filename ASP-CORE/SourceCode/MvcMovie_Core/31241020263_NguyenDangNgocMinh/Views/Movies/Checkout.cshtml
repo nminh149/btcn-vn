@@ -1,0 +1,156 @@
+@model _31241020263_NguyenDangNgocMinh.Models.ShippingDetail
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="cinema-page">
+    <div class="container">
+
+        <div class="section-eyebrow">CHECKOUT</div>
+
+        <h1 class="section-heading">Hoàn tất đơn hàng</h1>
+
+        <div class="section-line"></div>
+
+        <div class="row justify-content-center g-4">
+
+            <div class="col-lg-8">
+
+                <div class="content-panel">
+
+                    <h4>Thông tin giao hàng</h4>
+
+                    <p class="text-muted mb-4">
+                        Vui lòng cung cấp thông tin để hoàn tất đơn hàng.
+                    </p>
+
+                    <form asp-action="Checkout" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Name" class="form-label">
+                                Họ và tên
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Nhập họ và tên" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Email" class="form-label">
+                                    Email
+                                </label>
+
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="example@gmail.com" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Mobile" class="form-label">
+                                    Số điện thoại
+                                </label>
+
+                                <input asp-for="Mobile"
+                                       class="form-control"
+                                       placeholder="Nhập số điện thoại" />
+
+                                <span asp-validation-for="Mobile"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label asp-for="Address" class="form-label">
+                                Địa chỉ giao hàng
+                            </label>
+
+                            <textarea asp-for="Address"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Nhập địa chỉ giao hàng"></textarea>
+
+                            <span asp-validation-for="Address"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="checkout-note">
+                            Thông tin xác nhận đơn hàng sẽ được gửi
+                            đến địa chỉ email của bạn.
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-3 mt-4">
+                            Hoàn thành đơn hàng
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="content-panel checkout-info">
+
+                    <div class="section-eyebrow">MINH CINEMA</div>
+
+                    <h4>Thông tin đặt hàng</h4>
+
+                    <hr />
+
+                    <h6>Xác nhận đơn hàng</h6>
+                    <p>
+                        Nhận thông tin chi tiết đơn hàng qua email.
+                    </p>
+
+                    <h6>Thông tin khách hàng</h6>
+                    <p>
+                        Kiểm tra kỹ họ tên, địa chỉ và số điện thoại
+                        trước khi hoàn tất.
+                    </p>
+
+                    <hr />
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-primary w-100">
+                        Tiếp tục mua sắm
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

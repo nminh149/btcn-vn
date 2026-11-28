@@ -1,0 +1,26 @@
+# Build files
+bin/
+obj/
+publish/
+publish_final/
+
+# IDE files
+.vs/
+*.user
+*.suo
+
+# ZIP files
+*.zip
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+
+# Private configuration
+appsettings.json
+appsettings.Development.json
+
+# Logs
+*.log
+logs/

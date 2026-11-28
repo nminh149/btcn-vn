@@ -1,0 +1,162 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Minh Cinema</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css" asp-append-version="true" />
+
+</head>
+<body>
+
+    <header class="cinema-header">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <a class="cinema-brand"
+                   asp-area=""
+                   asp-controller="Movies"
+                   asp-action="Index">
+
+                    MINH<span>CINEMA</span>
+                    <small>THE MOVIE EXPERIENCE</small>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavbar">
+
+                    <ul class="navbar-nav mx-auto cinema-nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Movies"
+                               asp-action="Index">
+                                Danh sách phim
+                            </a>
+                        </li>
+                    </ul>
+
+                    <partial name="_LoginPartial" />
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cinema-main">
+        @RenderBody()
+    </main>
+
+    <footer class="cinema-footer">
+
+        <div class="container">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-6">
+
+                    <div class="footer-brand">
+                        MINH<span>CINEMA</span>
+                    </div>
+
+                    <p class="footer-description">
+                        Không gian dành cho những người yêu
+                        điện ảnh. Khám phá những bộ phim
+                        đặc sắc và những câu chuyện đáng nhớ.
+                    </p>
+
+                    <p class="footer-description">
+                        Dự án Phát triển ứng dụng Thương mại điện tử.
+                    </p>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <h5>KHÁM PHÁ</h5>
+
+                    <a asp-controller="Movies"
+                       asp-action="Index">
+                        Danh sách phim
+                    </a>
+
+                    <a asp-controller="Genres"
+                       asp-action="Index">
+                        Thể loại phim
+                    </a>
+
+                    <a asp-controller="Movies"
+                       asp-action="Checkout">
+                        Thanh toán
+                    </a>
+
+                </div>
+
+                <div class="col-6 col-lg-3">
+
+                    <h5>TÀI KHOẢN</h5>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login">
+                        Đăng nhập
+                    </a>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register">
+                        Đăng ký
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Privacy">
+                        Chính sách bảo mật
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                &copy; @DateTime.Now.Year – 31241020263 – Nguyễn Đặng Ngọc Minh
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+﻿
+@using Microsoft.AspNetCore.Identity
+@using _31241020263_NguyenDangNgocMinh.Models
+@using _31241020263_NguyenDangNgocMinh.Extension
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<div class="account-nav">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <a asp-area="Identity"
+           asp-page="/Account/Manage/Index"
+           title="Tài khoản">
+            Tài khoản
+        </a>
+
+        <form asp-area="Identity"
+              asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Movies",
+                                   new { area = "" })"
+              method="post">
+
+            <button type="submit"
+                    class="btn btn-link p-0 border-0">
+                Đăng xuất
+            </button>
+
+        </form>
+    }
+    else
+    {
+        <a asp-area="Identity"
+           asp-page="/Account/Login">
+            Đăng nhập
+        </a>
+
+        <a asp-area="Identity"
+           asp-page="/Account/Register">
+            Đăng ký
+        </a>
+    }
+
+    @await Html.PartialAsync(
+        "/Views/Movies/Summary.cshtml",
+        Context.Session.Get<HoaDon>("HoaDon"))
+
+</div>

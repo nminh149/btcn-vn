@@ -1,0 +1,17 @@
+
+@model _31241020263_NguyenDangNgocMinh.Models.HoaDon
+
+@{
+    var quantity = Model.ChiTietHoaDons.Sum(x => x.SoLuong);
+}
+
+<a class="header-cart"
+   asp-area=""
+   asp-controller="Movies"
+   asp-action="Checkout">
+
+    Giỏ hàng (@quantity)
+    · @Model.TongTien.ToString("N0",
+        System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) đ
+
+</a>
